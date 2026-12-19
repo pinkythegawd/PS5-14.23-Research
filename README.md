@@ -168,6 +168,16 @@ primitive, calibrated offsets zeroed. A future breakthrough needs either a new W
 primitive or a 14.23-relevant kernel-side leak feeding the canvas channel. Everything above
 is reproducible from the probes + logs; claims without a committed beacon log do not exist here.
 
+## Support
+
+If this research saves you time or you want the 14.23 track to keep moving,
+ko-fi me a coffee:
+
+[![Ko-Fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mikepinku)
+
+<https://ko-fi.com/mikepinku> — donations fund console time, probe hardware, and the
+Discord research server. Non-commercial: the work itself stays free and openly documented.
+
 ## Links & attribution
 
 - Upstream: <https://github.com/ZigZagBoi1/V14.00-v14.23-Research> · this work: [PR #382](https://github.com/ZigZagBoi1/V14.00-v14.23-Research/pull/382)
