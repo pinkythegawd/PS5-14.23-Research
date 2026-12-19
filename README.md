@@ -17,6 +17,30 @@
 
 ---
 
+<!-- RESEARCH_PROGRESS:START -->
+## Research progress
+
+[![14.23 evidence-weighted milestone estimate: 66/100](findings/images/research_progress.svg)](findings/progress.json)
+
+**66/100 (~66%) on a subjective, evidence-weighted milestone rubric.** The WebKit-track characterization is complete and evidence-committed (entry verdicts, confirmed constrained bidi R/W primitive, full crash map). The chain is gated at the info-leak milestone: every in-repo channel is closed or guarded and the pre-registered APNG experiment falsifies the external V674 claim on 14.23, so offsets/calibration ship DO-NOT-RUN-NATIVE.
+
+| Milestone | Points earned / weight |
+|---|---:|
+| 14.23 research environment (retail console + hijack loop) | 10/10 |
+| Probe tooling and captured evidence | 10/10 |
+| Entry-vector characterization | 15/15 |
+| Userland R/W primitive (CVE-2026-43720) | 15/15 |
+| Crash-surface mapping | 10/10 |
+| Userland info-leak primitive | 6/20 |
+| Offset derivation (wk_* table) | 0/10 |
+| Heap-geometry calibration | 0/5 |
+| Weaponized chain (addrof -> ARW -> kernel) | 0/5 |
+
+Audited 2026-12-19. [Machine-readable rubric](findings/progress.json) · [Verdicts](findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md)
+
+**Honesty note:** This is a self-assessed research milestone, not a probability of success. The confirmed primitive is userland-only and constrained; no addrof, info leak, or kernel primitive is demonstrated on retail 14.23. 14.00/14.10 artifacts do not by themselves establish 14.23 exploitability.
+<!-- RESEARCH_PROGRESS:END -->
+
 ## What this is
 
 A **self-contained 14.23-only extract** of the fw1423 track from

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-19",
+  "firmware": "14.23",
+  "label": "Evidence-weighted milestone estimate",
+  "endpoint": "Repeatable kernel read/write on firmware 14.23 via the canvas UAF channel; the userland info leak is the gating milestone",
+  "interpretation": "Subjective milestone rubric owned by the researcher. Not a measured percentage of unknown work, time remaining, probability of success, or vulnerability coverage. The WebKit-track characterization is complete and evidence-committed; the chain is gated at the info-leak milestone, which is an exhaustive negative on 14.23.",
+  "desc": "Subjective evidence rubric. Not time remaining or odds of success. WebKit-track characterization complete; chain gated at the info-leak milestone (exhaustive negative on 14.23).",
+  "subtitle": "Evidence-weighted milestones · WebKit characterization complete · leak-gated chain · Audited 2026-12-19",
+  "footer_note": "Hypervisor bypass excluded",
+  "summary": "The WebKit-track characterization is complete and evidence-committed (entry verdicts, confirmed constrained bidi R/W primitive, full crash map). The chain is gated at the info-leak milestone: every in-repo channel is closed or guarded and the pre-registered APNG experiment falsifies the external V674 claim on 14.23, so offsets/calibration ship DO-NOT-RUN-NATIVE.",
+  "honesty_note": "This is a self-assessed research milestone, not a probability of success. The confirmed primitive is userland-only and constrained; no addrof, info leak, or kernel primitive is demonstrated on retail 14.23. 14.00/14.10 artifacts do not by themselves establish 14.23 exploitability.",
+  "milestones": [
+    {
+      "id": "environment",
+      "title": "14.23 research environment (retail console + hijack loop)",
+      "weight": 10,
+      "earned": 10,
+      "note": "Retail 14.23 console serves probes over the DNS-hijacked User's Guide WebView; beacon capture pipeline verified.",
+      "evidence": ["tools/browser_runner/serve.py", "tools/browser_runner/dns_hijack.py"],
+      "checks": [
+        {"label": "Console serves probes over hijacked DNS", "weight": 5, "earned": 5},
+        {"label": "Beacon capture pipeline verified", "weight": 5, "earned": 5}
+      ]
+    },
+    {
+      "id": "tooling",
+      "title": "Probe tooling and captured evidence",
+      "weight": 10,
+      "earned": 10,
+      "note": "f1-f10 suite plus dated beacon logs committed; counts measure artifacts, not successful exploits.",
+      "evidence": ["probes/fw1423/README.md", "details/"],
+      "checks": [
+        {"label": "Reproducible probe suite committed", "weight": 5, "earned": 5},
+        {"label": "Dated beacon logs committed", "weight": 5, "earned": 5}
+      ]
+    },
+    {
+      "id": "entry",
+      "title": "Entry-vector characterization",
+      "weight": 15,
+      "earned": 15,
+      "note": "FontFace UAF entry measured patched (~28 boots, NOLEAK / WINNER_MISS); canvas CVE-2026-43720 entry measured alive.",
+      "evidence": ["findings/FW1423_FONTFACE_ENTRY_NOLEAK_2026-12-18.md", "details/fw1423_f1_noleak_20261218.log"],
+      "checks": [
+        {"label": "FontFace entry verdict measured across boots", "weight": 7, "earned": 7},
+        {"label": "Canvas UAF entry verdict measured", "weight": 8, "earned": 8}
+      ]
+    },
+    {
+      "id": "primitive",
+      "title": "Userland R/W primitive (CVE-2026-43720)",
+      "weight": 15,
+      "earned": 15,
+      "note": "Constrained bidirectional R/W via same-type Canvas2D spray; aliased-channel map documented; 14.23-specific shadow aliasing found.",
+      "evidence": ["details/fw1423_f3_canvas_rw_20261218.log", "findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md"],
+      "checks": [
+        {"label": "R/W confirmed across independent boots", "weight": 8, "earned": 8},
+        {"label": "Aliased-channel map documented", "weight": 7, "earned": 7}
+      ]
+    },
+    {
+      "id": "crashmap",
+      "title": "Crash-surface mapping",
+      "weight": 10,
+      "earned": 10,
+      "note": "4 BMR-side SEGV channels, pre-reclaim dangling reads, guarded state-stack underflow - all deterministic and documented.",
+      "evidence": ["details/fw1423_f7v3_20261218.log", "details/fw1423_f9_20261218.log"],
+      "checks": [
+        {"label": "SEGV channels documented", "weight": 5, "earned": 5},
+        {"label": "Guarded surfaces verified", "weight": 5, "earned": 5}
+      ]
+    },
+    {
+      "id": "leak",
+      "title": "Userland info-leak primitive",
+      "weight": 20,
+      "earned": 6,
+      "note": "Exhaustive NEGATIVE: all in-repo channels closed/guarded (f4-f9); pre-registered APNG experiment falsifies the external V674 claim (f10, 4/4 boots, control holds); kernel route patched 14.20. Characterization complete, capability absent - gating milestone.",
+      "evidence": ["details/fw1423_f10_20261218.log", "findings/PASTAWITHPESTO_CROSSREF_2026-12-05.md"],
+      "checks": [
+        {"label": "Leak surface exhaustively characterized, negative evidence committed", "weight": 6, "earned": 6},
+        {"label": "Working userland leak primitive demonstrated", "weight": 14, "earned": 0}
+      ]
+    },
+    {
+      "id": "offsets",
+      "title": "Offset derivation (wk_* table)",
+      "weight": 10,
+      "earned": 0,
+      "note": "Gated on the leak milestone; offsets/14.23.js ships zeroed DO-NOT-RUN-NATIVE.",
+      "evidence": ["exploit/firmware/offsets/14.23.js"],
+      "checks": [
+        {"label": "Offsets derived and gate-checked", "weight": 10, "earned": 0}
+      ]
+    },
+    {
+      "id": "calibration",
+      "title": "Heap-geometry calibration",
+      "weight": 5,
+      "earned": 0,
+      "note": "Gated; calibration/14.23.js ships calibrated:false.",
+      "evidence": ["exploit/firmware/calibration/14.23.js"],
+      "checks": [
+        {"label": "Clean calibration VERDICT on device", "weight": 5, "earned": 0}
+      ]
+    },
+    {
+      "id": "chain",
+      "title": "Weaponized chain (addrof -> ARW -> kernel)",
+      "weight": 5,
+      "earned": 0,
+      "note": "Not attempted: blocked upstream at the leak gate.",
+      "evidence": ["exploit/firmware/offsets/14.23.js"],
+      "checks": [
+        {"label": "Chain demonstrated end to end", "weight": 5, "earned": 0}
+      ]
+    }
+  ],
+  "evidence_hashes": {
+    "details/fw1423_f3_canvas_rw_20261218.log": "d43305f0b367483a903a032fc94eb174ecc6f8c7547c46fe095cf8a8d3239f58",
+    "details/fw1423_f10_20261218.log": "66c8b31d5479d41c3275a26c1221418687b62064315be98f11cb4408debbfae2",
+    "findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md": "b92736528a2047e85b4fdf84c0d7653fecb6c4f2886753c694577f2c659562e1",
+    "probes/fw1423/f10-apng-two-arm.html": "e387fa94e68a6d890e0c5c7140b041fdb9564e0471ca9c08c0dafcfee0900e2e"
+  },
+  "inventory": {
+    "lua_probe_files": 0,
+    "js_probe_files": 0,
+    "html_probe_files": 12,
+    "text_result_files": 13,
+    "phase_dirs": 2
+  }
+}
