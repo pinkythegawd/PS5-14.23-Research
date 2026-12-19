@@ -180,17 +180,9 @@ Discord research server. Non-commercial: the work itself stays free and openly d
 
 ## Community
 
-Live member count (pulled from the server widget API) and invite:
-
 [![Discord](https://img.shields.io/discord/1583927084873687312.svg?label=Discord&logo=discord&color=5865F2)](https://discord.com/invite/rMPv95kf)
 
-<https://discord.com/invite/rMPv95kf> — probe runs, verdict discussion, and status updates.
-
-Live widget below. Note: GitHub's markdown sanitizer strips `<iframe>` tags, so the badge
-above is the GitHub-visible form; the widget renders on viewers that allow raw HTML
-(local previews, Pages-style hosts).
-
-<iframe src="https://discord.com/widget?id=1583927084873687312&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+Probe runs, verdict discussion, and status updates — join: <https://discord.com/invite/rMPv95kf>
 
 ## Links & attribution
 
