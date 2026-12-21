@@ -120,13 +120,13 @@
   "evidence_hashes": {
     "details/fw1423_f3_canvas_rw_20261218.log": "d43305f0b367483a903a032fc94eb174ecc6f8c7547c46fe095cf8a8d3239f58",
     "details/fw1423_f10_20261218.log": "66c8b31d5479d41c3275a26c1221418687b62064315be98f11cb4408debbfae2",
-    "findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md": "b92736528a2047e85b4fdf84c0d7653fecb6c4f2886753c694577f2c659562e1",
+    "findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md": "8552d230be1ae5ea3fbf7ad6f716b22c1c855d94dda83ab5d102fa416c4e8f67",
     "probes/fw1423/f10-apng-two-arm.html": "e387fa94e68a6d890e0c5c7140b041fdb9564e0471ca9c08c0dafcfee0900e2e"
   },
   "inventory": {
     "lua_probe_files": 0,
     "js_probe_files": 0,
-    "html_probe_files": 12,
+    "html_probe_files": 13,
     "text_result_files": 13,
     "phase_dirs": 2
   }
