@@ -389,3 +389,27 @@ wk_ret, slots, gadgets) requires an info leak that no known technique —
 repo or external, WebKit or kernel — currently provides on retail 14.23.
 A future breakthrough would need either a new WebKit leak primitive or a
 14.23-relevant kernel-side leak feeding the WebKit chain.
+
+## Next candidate: f11 — cross-object / cross-size-class reclaim (open)
+
+The "in-repo leak search exhausted" verdict above is scoped to the
+SAME-TYPE Canvas2D reclaim family plus one foreign size with one free path
+(f4-E: ArrayBuffer(768), width=0/removeChild/GC-pressure). Untested and
+cheap to test with the proven repair-first safety model (f8: same-type
+spray re-initializes the dangling internal pointers, making stale-wrapper
+reads crash-safe):
+
+- Foreign sizes other than 768 around the plausible context-block class
+  (256–2048 sweep).
+- Foreign types with pointer-bearing headers: JSC strings, Path2D,
+  ImageData backings (WebKit-zone allocation — tests the bmalloc
+  zone-mismatch theory from the other direction).
+- Late reads: repair → free the alias carrier → foreign spray → read again
+  through the stale wrapper (the window f8's pre-spray SEGV could not reach).
+
+Probe: `probes/fw1423/f11-cross-object-reclaim.html` (routes `/f11`,
+`?phase=A|B|C|D`, beacons `F11-`, verdict `LEAK|CLEAN`). Pre-registered
+success criterion: ≥1 `F11-PTR!` hit whose hex repeats across boots modulo
+a constant slide, absent in the fill-pattern control bytes (1.75/2.5).
+Negative result extends the exhaustion claim from "same-CVE same-type" to
+"cross-type within this CVE", which is a materially stronger statement.

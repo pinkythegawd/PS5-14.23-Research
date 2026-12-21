@@ -170,3 +170,27 @@ state (6 doubles + shared props). Evidence:
 `details/fw1423_f3_canvas_rw_20261218.log`, write-up:
 `findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md`. Offset derivation for
 14.23 now proceeds on the canvas channel (p629/p635 prior art), not arw.js.
+
+## f11 — cross-object / cross-size-class reclaim hunt (NOT YET RUN)
+
+The f4–f9 leak sweep tested foreign-type reclaim only once (f4-E:
+ArrayBuffer(768), single free path). `f11-cross-object-reclaim.html`
+(route `/f11`) sweeps the untested class using the f8 repair-first safety
+model so stale-wrapper reads stay crash-safe:
+
+| Phase | Reclaim candidates | Question |
+|---|---|---|
+| A | ArrayBuffer sizes 256–2048 ×200 | does ANY foreign size class land on the freed context block (not just 768)? |
+| B | JSC strings (~120 chars ×2000) | string headers (ptr+len) readable as transform doubles? |
+| C | Path2D + ImageData(8,24) pairs | WebKit-zone allocations vs the bmalloc zone-mismatch theory |
+| D | repair → free alias carrier → AB spray → late read | the post-repair re-free window f8's pre-spray SEGV could not reach |
+
+Tunables: `?phase=A|B|C|D` (bundle per boot), `?trials=N`, `?spray=N`,
+`?hold=ms`. Beacons `F11-`; verdict `LEAK` on any `F11-PTR!` hit.
+Pre-registered success criterion (committed before running, see
+`findings/FW1423_CANVAS_RW_CONFIRMED_2026-12-18.md` §"Next candidate:
+f11"): ≥1 pointer-like qword repeating across ≥2 boots modulo a constant
+slide, absent from the fill-pattern control bytes. Negative = exhaustion
+claim upgraded from same-type to cross-type within CVE-2026-43720.
+CRASH_CLASS: LOW-MODERATE (no pixel-path access; all reads post-repair,
+try/catch'd).
